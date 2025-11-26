@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FE Demo</title>
+</head>
+<body>
+  <h1>Frontend Demo</h1>
+  <button id="btn">Gọi API</button>
+  <pre id="out"></pre>
+
+  <script>
+    document.getElementById('btn').onclick = () => {
+      const apiUrl = "https://YOUR_BACKEND_DOMAIN/api.php";
+      fetch(apiUrl)
+        .then(r => r.json())
+        .then(j => document.getElementById('out').innerText = JSON.stringify(j, null, 2))
+        .catch(e => document.getElementById('out').innerText = e);
+    };
+  </script>
+</body>
+</html>
