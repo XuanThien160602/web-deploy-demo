@@ -1,0 +1,23 @@
+name: Deploy FE to Somee
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ftp-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Deploy to Somee via FTP
+        uses: SamKirkland/FTP-Deploy-Action@4.3.0
+        with:
+          server: ${{ secrets.SOMEE_HOST }}
+          username: ${{ secrets.SOMEE_USERNAME }}
+          password: ${{ secrets.SOMEE_PASSWORD }}
+          local-dir: ./                # thư mục chứa index.html
+          server-dir: /www.deployfe.somee.com
